@@ -21,6 +21,31 @@ The Vue implementation is based on the JabRefOnline project, created by [Tobias 
 
 Edit `pages/index.vue`. The file is organized in the same order as the page: hero, features, download, community, and support. Update an anchor's `href` to change a destination.
 
+### Update the download manifest
+
+`public/downloads.json` contains the release version and asset URLs used by the download buttons. The [Update download manifest workflow](.github/workflows/update-download-manifest.yml) refreshes it from GitHub's latest release daily at 04:17 UTC. When the manifest changes, the workflow commits it to `main` and triggers both site deployments.
+
+To update immediately after a release, open **Actions → Update download manifest → Run workflow** on GitHub and select `main`.
+
+To update locally, run the following from the repository root with Bash, `curl`, and `jq` installed:
+
+```bash
+bash <<'BASH'
+set -euo pipefail
+manifest=$(mktemp public/downloads.json.XXXXXX)
+trap 'rm -f "$manifest"' EXIT
+curl --fail --silent --show-error --location \
+  --header 'Accept: application/vnd.github+json' \
+  https://api.github.com/repos/JabRef/jabref/releases/latest \
+  | jq --sort-keys '{version: .tag_name, assets: [.assets[] | {name, browser_download_url}]}' \
+  > "$manifest"
+jq -e '(.assets | type == "array") and (.assets | length > 0)' "$manifest" > /dev/null
+mv "$manifest" public/downloads.json
+BASH
+```
+
+For a specific release, replace `/releases/latest` with `/releases/tags/v6.0` (or the desired tag). Review `git diff -- public/downloads.json`, run `pnpm generate`, and check the download buttons with `pnpm preview` before committing. If asset naming has changed, update the matchers in `utils/jabrefDownloads.ts` so every button still selects the correct JabRef package.
+
 ### Add a feature
 
 1. Put the feature image in `public/assets/`.

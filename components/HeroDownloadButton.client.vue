@@ -24,7 +24,7 @@ const targetByOperatingSystem: Record<OperatingSystem, DownloadTarget> = {
 
 const labelByOperatingSystem: Record<OperatingSystem, string> = {
   windows: 'Download for Windows',
-  linux: 'Download for Linux (Ubuntu, Debian)',
+  linux: 'Download for Linux (Ubuntu, Debian, x86-64)',
   mac: 'Download for macOS (Apple Silicon)',
 }
 

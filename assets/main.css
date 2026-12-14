@@ -239,11 +239,6 @@ li,
   margin: 0.5rem 0 0;
 }
 
-.beta-callout a {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 .hero-intro + .button {
   margin-top: 1.5rem;
 }
@@ -316,6 +311,13 @@ li + li {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+}
+
+.linux-download-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  max-width: 36rem;
+  margin: 0 auto;
 }
 
 .download-details {

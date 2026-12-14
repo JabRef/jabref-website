@@ -4,9 +4,11 @@
       <a class="button" :href="downloadUrl('win_msi')">Download for Windows</a>
     </div>
 
-    <div v-else-if="operatingSystem === 'linux'" class="download-actions">
-      <a class="button" :href="downloadUrl('linux_deb')">.deb (Ubuntu, Debian)</a>
-      <a class="button" :href="downloadUrl('linux_rpm')">.rpm (Fedora, RedHat)</a>
+    <div v-else-if="operatingSystem === 'linux'" class="download-actions linux-download-actions">
+      <a class="button" :href="downloadUrl('linux_deb')">.deb (Ubuntu, Debian) — x86-64</a>
+      <a class="button" :href="downloadUrl('linux_rpm')">.rpm (Fedora, RedHat) — x86-64</a>
+      <a class="button" :href="downloadUrl('linux_arm64_deb')">.deb (Ubuntu, Debian) — ARM64</a>
+      <a class="button" :href="downloadUrl('linux_arm64_rpm')">.rpm (Fedora, RedHat) — ARM64</a>
     </div>
 
     <div v-else class="download-actions">
@@ -29,7 +31,8 @@
     </div>
 
     <p v-else class="download-details">
-      <a :href="downloadUrl('linux_tar_gz')">Linux Portable</a><br />
+      <a :href="downloadUrl('linux_tar_gz')">Linux Portable — x86-64</a><br />
+      <a :href="downloadUrl('linux_arm64_tar_gz')">Linux Portable — ARM64</a><br />
       Also available for <a :href="JABREF_LATEST_RELEASE_URL">macOS and Windows</a>
     </p>
 
