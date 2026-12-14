@@ -23,11 +23,15 @@ for (const [name, path] of [
   })
 }
 
-test('download section in dark mode', async ({ page }) => {
+test('hero and download sections in dark mode', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Switch to dark theme' }).click()
   await expect(page.locator('.download-options')).toHaveAttribute('aria-busy', 'false')
   await page.evaluate(() => document.fonts.ready)
+  await expect.poll(() => page.locator('.hero img').evaluateAll(images =>
+    images.every(image => image.complete && image.naturalWidth > 0),
+  )).toBe(true)
+  await expect(page.locator('.hero')).toHaveScreenshot('hero-dark.png', { animations: 'disabled' })
   await expect(page.locator('#download')).toHaveScreenshot('download-dark.png', { animations: 'disabled' })
 })
 
