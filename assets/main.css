@@ -470,7 +470,7 @@ footer {
 :root[data-theme='dark'] {
   --link: #e5e5e5;
   --ink: #e5e5e5;
-  --muted: #e5e5e5;
+  --muted: #a8b7df;
   --line: #e5e5e5;
   --surface: #121212;
   --band-background: #202635;
@@ -487,7 +487,7 @@ footer {
   :root:not([data-theme='light']) {
     --link: #e5e5e5;
     --ink: #e5e5e5;
-    --muted: #e5e5e5;
+    --muted: #a8b7df;
     --line: #e5e5e5;
     --surface: #121212;
     --band-background: #202635;
