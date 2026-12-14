@@ -239,11 +239,6 @@ li,
   margin: 0.5rem 0 0;
 }
 
-.beta-callout a {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 .hero-intro + .button {
   margin-top: 1.5rem;
 }

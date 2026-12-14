@@ -7,8 +7,6 @@
  */
 export const JABREF_LATEST_RELEASE_URL = 'https://github.com/JabRef/jabref/releases/latest'
 
-export const JABREF_BETA_RELEASE_URL = 'https://github.com/JabRef/jabref/releases/tag/v6.0-beta.2'
-
 export type DownloadTarget =
   | 'win_msi'
   | 'win_zip'
@@ -39,7 +37,7 @@ const assetMatchers: Record<DownloadTarget, (assetName: string) => boolean> = {
   mac_arm64_pkg: (name) => /(?:_silicon|-arm64)\.pkg$/i.test(name),
   mac_x86_64_dmg: (name) => name.endsWith('.dmg') && !/(?:_silicon|-arm64)\.dmg$/i.test(name),
   mac_x86_64_pkg: (name) => name.endsWith('.pkg') && !/(?:_silicon|-arm64)\.pkg$/i.test(name),
-  linux_deb: (name) => /_amd64\.deb$/i.test(name),
+  linux_deb: (name) => name.endsWith('.deb') && !/_arm64\.deb$/i.test(name),
   linux_rpm: (name) => /-1\.x86_64\.rpm$/i.test(name),
   linux_tar_gz: (name) => name.endsWith('-portable_linux.tar.gz'),
   linux_arm64_deb: (name) => /_arm64\.deb$/i.test(name),
@@ -63,6 +61,6 @@ export async function fetchLatestJabRefRelease(baseURL: string): Promise<JabRefR
 }
 
 export function resolveDownloadUrl(release: JabRefRelease, target: DownloadTarget): string {
-  return release.assets.find((asset) => assetMatchers[target](asset.name))?.browser_download_url
+  return release.assets.find((asset) => /^jabref[-_]/i.test(asset.name) && assetMatchers[target](asset.name))?.browser_download_url
     ?? JABREF_LATEST_RELEASE_URL
 }
