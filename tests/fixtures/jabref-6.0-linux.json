@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabkit-portable_linux.tar.gz",
+      "name": "jabkit-portable_linux.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabkit-portable_linux_arm64.tar.gz",
+      "name": "jabkit-portable_linux_arm64.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabls-portable_linux.tar.gz",
+      "name": "jabls-portable_linux.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabls-portable_linux_arm64.tar.gz",
+      "name": "jabls-portable_linux_arm64.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabref-6.0-1.x86_64.rpm",
+      "name": "jabref-6.0-1.x86_64.rpm"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabref-6.0_arm64-1.aarch64.rpm",
+      "name": "jabref-6.0_arm64-1.aarch64.rpm"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/JabRef-portable_linux.tar.gz",
+      "name": "JabRef-portable_linux.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/JabRef-portable_linux_arm64.tar.gz",
+      "name": "JabRef-portable_linux_arm64.tar.gz"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabref_6.0.deb",
+      "name": "jabref_6.0.deb"
+    },
+    {
+      "browser_download_url": "https://github.com/JabRef/jabref/releases/download/v6.0/jabref_6.0_arm64.deb",
+      "name": "jabref_6.0_arm64.deb"
+    }
+  ],
+  "version": "v6.0"
+}

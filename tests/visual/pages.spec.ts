@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import linuxRelease from '../fixtures/jabref-6.0-linux.json' with { type: 'json' }
 
 for (const [name, path] of [
   ['home', '/'],
@@ -40,6 +41,9 @@ test('mobile navigation opens', async ({ page }, testInfo) => {
 
 for (const platform of ['Linux x86_64', 'Linux aarch64']) {
   test(`Linux architecture choices on ${platform}`, async ({page}) => {
+    // Keep exact URL assertions independent of the scheduled manifest updates.
+    // JabKit/JabLS precede JabRef in the fixture to exercise product filtering.
+    await page.route('**/downloads.json', route => route.fulfill({ json: linuxRelease }))
     await page.addInitScript(platform => {
       Object.defineProperty(navigator, 'platform', {get: () => platform})
     }, platform)
